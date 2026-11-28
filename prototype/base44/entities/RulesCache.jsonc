@@ -1,0 +1,31 @@
+// Shared, public knowledge only. No user data ever goes in this entity.
+// Anyone (even without an account) can read; only backend functions
+// (service role) can write.
+{
+  "name": "RulesCache",
+  "type": "object",
+  "properties": {
+    "key": { "type": "string", "description": "jurisdiction|platform, e.g. CA-ON|instagram" },
+    "jurisdiction": { "type": "string" },
+    "platform": { "type": "string" },
+    "steps": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Verified steps: block, title, detail, applies_to, source_url, quote, deadline_hours"
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "Pages used: url, checked_at"
+    },
+    "checked_at": { "type": "string", "format": "date-time" },
+    "stats": { "type": "object", "description": "proposed, kept, dropped_quote, dropped_verifier" }
+  },
+  "required": ["key", "jurisdiction", "platform", "steps", "checked_at"],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": false
+  }
+}

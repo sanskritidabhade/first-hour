@@ -1,0 +1,20 @@
+// A takedown request or other step she has started. Drives the legal clocks.
+{
+  "name": "ActionStep",
+  "type": "object",
+  "properties": {
+    "case_id": { "type": "string" },
+    "platform": { "type": "string" },
+    "step_title": { "type": "string" },
+    "filed_at": { "type": "string", "format": "date-time" },
+    "deadline_at": { "type": "string", "format": "date-time", "description": "filed_at + deadline_hours, when a law sets one" },
+    "status": { "type": "string", "enum": ["not_started", "filed", "removed", "no_response", "escalated"] }
+  },
+  "required": ["case_id", "step_title", "status"],
+  "rls": {
+    "create": true,
+    "read": { "created_by": "{{user.email}}" },
+    "update": { "created_by": "{{user.email}}" },
+    "delete": { "created_by": "{{user.email}}" }
+  }
+}

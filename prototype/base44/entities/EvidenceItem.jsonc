@@ -1,0 +1,23 @@
+// Owner-only. Files are encrypted in the browser before upload, so the
+// server only ever stores ciphertext. post_url_enc is also ciphertext.
+{
+  "name": "EvidenceItem",
+  "type": "object",
+  "properties": {
+    "case_id": { "type": "string" },
+    "platform": { "type": "string" },
+    "label": { "type": "string", "description": "Short neutral label, e.g. 'Screenshot 1'" },
+    "file_uri": { "type": "string", "description": "From UploadPrivateFile. Never a public URL" },
+    "post_url_enc": { "type": "string", "description": "Encrypted in the browser" },
+    "original_sha256": { "type": "string" },
+    "cleaned_sha256": { "type": "string" },
+    "captured_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["case_id", "original_sha256", "cleaned_sha256", "captured_at"],
+  "rls": {
+    "create": true,
+    "read": { "created_by": "{{user.email}}" },
+    "update": { "created_by": "{{user.email}}" },
+    "delete": { "created_by": "{{user.email}}" }
+  }
+}

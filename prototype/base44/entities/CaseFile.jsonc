@@ -1,0 +1,21 @@
+// One per user who chooses to save. Owner-only. No admin override.
+// No legal name, phone, address, birth date or exact location fields, ever.
+{
+  "name": "CaseFile",
+  "type": "object",
+  "properties": {
+    "nickname": { "type": "string", "description": "Optional, any word she chooses" },
+    "jurisdiction": { "type": "string", "description": "Code only, e.g. CA-ON" },
+    "platforms": { "type": "array", "items": { "type": "string" } },
+    "threat_types": { "type": "array", "items": { "type": "string" } },
+    "vault_salt": { "type": "string", "description": "Base64 PBKDF2 salt. Not secret; the passphrase never leaves the device" },
+    "delete_after": { "type": "string", "format": "date-time" }
+  },
+  "required": ["jurisdiction"],
+  "rls": {
+    "create": true,
+    "read": { "created_by": "{{user.email}}" },
+    "update": { "created_by": "{{user.email}}" },
+    "delete": { "created_by": "{{user.email}}" }
+  }
+}
